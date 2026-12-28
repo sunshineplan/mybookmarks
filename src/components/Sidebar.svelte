@@ -111,8 +111,7 @@
   </svg>
 </span>
 <nav
-  class="nav flex-column navbar-light sidebar"
-  class:show={showSidebar.status}
+  class={['nav','flex-column','navbar-light','sidebar', { show: showSidebar.status }]}
   bind:this={sidebar}
 >
   <div class="category-menu">
@@ -128,9 +127,8 @@
       <!-- svelte-ignore a11y_click_events_have_key_events -->
       <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
       <li
-        class="navbar-brand category"
-        class:active={mybookmarks.category === undefined &&
-          mybookmarks.component === "show"}
+        class={['navbar-brand','category', { active: mybookmarks.category === undefined &&
+          mybookmarks.component === "show" }]}
         onclick={async () => await goto({})}
       >
         All Bookmarks ({total})
@@ -140,9 +138,8 @@
           <!-- svelte-ignore a11y_click_events_have_key_events -->
           <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
           <li
-            class="nav-link category"
-            class:active={mybookmarks.category === c.category &&
-              mybookmarks.component === "show"}
+            class={['nav-link','category', { active: mybookmarks.category === c.category &&
+              mybookmarks.component === "show" }]}
             onclick={async () => await goto(c)}
           >
             {c.category} ({c.count})
@@ -173,10 +170,9 @@
         <!-- svelte-ignore a11y_click_events_have_key_events -->
         <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
         <li
-          class="nav-link category"
+          class={['nav-link','category', { active: mybookmarks.category === "" &&
+            mybookmarks.component === "show" }]}
           id="uncategorized"
-          class:active={mybookmarks.category === "" &&
-            mybookmarks.component === "show"}
           onclick={async () => await goto({ category: "" })}
         >
           Uncategorized ({uncategorized.count})
