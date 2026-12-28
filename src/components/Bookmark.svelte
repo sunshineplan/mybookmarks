@@ -71,7 +71,7 @@
     <h3>{mode} Bookmark</h3>
     <hr />
   </header>
-  <div class="form" class:was-validated={validated}>
+  <div class={['form', { 'was-validated': validated }]}>
     <div class="mb-3">
       <label class="form-label" for="bookmark">Bookmark</label>
       <!-- svelte-ignore a11y_autofocus -->

@@ -173,7 +173,7 @@
     <div style="height: 50px">
       <h3
         id="category"
-        class:editable
+        class={{ editable }}
         bind:this={category}
         contenteditable={editable}
         onkeydown={categoryKeydown}

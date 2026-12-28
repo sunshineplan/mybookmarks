@@ -24,8 +24,7 @@
     <!-- svelte-ignore a11y_click_events_have_key_events -->
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <span
-      class="brand"
-      class:user={mybookmarks.username}
+      class={['brand', { user: mybookmarks.username }]}
       onclick={() => {
         window.history.pushState({}, "", "/");
         mybookmarks.component = "show";
